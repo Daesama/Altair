@@ -8,7 +8,7 @@ const imgs = import.meta.glob<{ default: ImageMetadata }>('../assets/portfolio/*
 const img = (archivo: string) => imgs[`../assets/portfolio/${archivo}`].default;
 const flecha = 'M5 15 15 5m-8 0h8v8';
 const dominio = (url: string) => url.replace(/^https?:\/\//, '');
-/** Las demos viven en altair.lat: enlace interno para que funcione igual en local y publicado. */
+/** Las demos viven en altairdev.com: enlace interno para que funcione igual en local y publicado. */
 const enlace = (url: string) => url.replace(/^https:\/\/altair\.lat(?=\/)/, '');
 ---
 <Base

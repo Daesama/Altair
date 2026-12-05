@@ -4,9 +4,9 @@ Monorepo con los tres sitios de Altair Studio. Todos son estáticos (Astro), con
 
 | Carpeta | Sitio | Qué es |
 |---|---|---|
-| `sites/altair` | altair.lat | Web de ventas del estudio |
-| `sites/demo-barberia` | altair.lat/demos/barberia | Demo «Filo Barbería & Spa» (negocio ficticio) |
-| `sites/demo-restaurante` | altair.lat/demos/restaurante | Demo «La Leñera, cocina de fogón» (negocio ficticio) |
+| `sites/altair` | altairdev.com | Web de ventas del estudio |
+| `sites/demo-barberia` | altairdev.com/demos/barberia | Demo «Filo Barbería & Spa» (negocio ficticio) |
+| `sites/demo-restaurante` | altairdev.com/demos/restaurante | Demo «La Leñera, cocina de fogón» (negocio ficticio) |
 | `packages/core` | — | Solo lógica compartida, sin estilos: SEO, WhatsApp, mapa, aviso de datos y animación |
 | `tools` | — | Capturas con Playwright, Lighthouse y capturas del portafolio |
 
@@ -25,16 +25,16 @@ pnpm dev:altair        # http://localhost:4321
 pnpm dev:barberia
 pnpm dev:restaurante
 pnpm build             # construye los tres sitios en sites/*/dist
-pnpm build:web         # arma altair.lat completo, con las demos en /demos/ (es lo que se publica)
+pnpm build:web         # arma altairdev.com completo, con las demos en /demos/ (es lo que se publica)
 ```
 
-Las demos se publican dentro de altair.lat, así que en local también viven en su carpeta: por ejemplo `pnpm dev:barberia` abre en `http://localhost:<puerto>/demos/barberia/`.
+Las demos se publican dentro de altairdev.com, así que en local también viven en su carpeta: por ejemplo `pnpm dev:barberia` abre en `http://localhost:<puerto>/demos/barberia/`.
 
-**Agregar otra página (demo o cliente en revisión):** cree la carpeta en `sites/`, ponga `base: '/demos/<nombre>/'` en su `astro.config.mjs` y agréguela a la lista de `tools/build-web.mjs`. Con el siguiente `git push` queda en `altair.lat/demos/<nombre>/`.
+**Agregar otra página (demo o cliente en revisión):** cree la carpeta en `sites/`, ponga `base: '/demos/<nombre>/'` en su `astro.config.mjs` y agréguela a la lista de `tools/build-web.mjs`. Con el siguiente `git push` queda en `altairdev.com/demos/<nombre>/`.
 
 Para ver la versión final ya construida de un sitio: `pnpm --filter altair preview`.
 
-## Páginas de altair.lat
+## Páginas de altairdev.com
 
 | Ruta | Contenido |
 |---|---|
@@ -51,7 +51,7 @@ El menú está en `sites/altair/src/nav.ts`. Las páginas cambian con View Trans
 
 Todo lo que se puede editar está en el archivo `site.config.ts` de cada sitio. Ningún componente tiene datos escritos a mano.
 
-- **altair.lat** (`sites/altair/site.config.ts`):
+- **altairdev.com** (`sites/altair/site.config.ts`):
   - WhatsApp, correo e Instagram.
   - Precios y contenido de los planes.
   - Cupos de lanzamiento: `lanzamiento.cuposRestantes`.
@@ -88,7 +88,7 @@ Para regenerar los íconos sin construir el sitio: `pnpm --filter altair brand`.
 ## Fotos e imágenes
 
 - Las fotos de las demos están en `sites/demo-*/src/assets/fotos/`. Son de Unsplash (licencia Unsplash) y los créditos se muestran en el pie de cada demo; si cambia una foto, actualice también la lista `creditos` en `site.config.ts`.
-- Las capturas del portafolio de altair.lat se regeneran con las demos corriendo en vista previa (puertos 4322 y 4323):
+- Las capturas del portafolio de altairdev.com se regeneran con las demos corriendo en vista previa (puertos 4322 y 4323):
 
   ```bash
   pnpm --filter demo-barberia preview --port 4322   # en una terminal
@@ -110,17 +110,17 @@ node tools/lighthouse.mjs http://localhost:4321/ http://localhost:4322/demos/bar
 
 - `@altair/core/motion` inicializa Lenis sincronizado con ScrollTrigger. Con `prefers-reduced-motion: reduce` no se crea Lenis y cada sitio omite sus animaciones.
 - `@altair/core/reveal` revela titulares por líneas, palabras o letras. Basta con poner `data-reveal="lines|words|chars"` en el elemento.
-- `enCadaPagina(montar)` (en `@altair/core/motion`) es para sitios con View Transitions: corre las animaciones de cada página y las limpia antes de cambiar. altair.lat lo usa en `src/scripts/app.ts`; lo propio de cada página está en `src/scripts/paginas/`.
-- `@altair/core/pointer` tiene los efectos de mouse (`magnetic`, `tilt`, `parallaxPointer`). Solo se activan con mouse real y sin movimiento reducido. En altair.lat basta con `data-tilt="4"` o `data-magnetic` en el elemento.
+- `enCadaPagina(montar)` (en `@altair/core/motion`) es para sitios con View Transitions: corre las animaciones de cada página y las limpia antes de cambiar. altairdev.com lo usa en `src/scripts/app.ts`; lo propio de cada página está en `src/scripts/paginas/`.
+- `@altair/core/pointer` tiene los efectos de mouse (`magnetic`, `tilt`, `parallaxPointer`). Solo se activan con mouse real y sin movimiento reducido. En altairdev.com basta con `data-tilt="4"` o `data-magnetic` en el elemento.
 - Solo se animan `transform` y `opacity`. Sin WebGL.
 
 ## Desplegar
 
-Vea [DEPLOY.md](DEPLOY.md): un solo proyecto de Cloudflare Pages publica altair.lat con las demos en `/demos/`.
+Vea [DEPLOY.md](DEPLOY.md): un solo proyecto de Cloudflare Pages publica altairdev.com con las demos en `/demos/`.
 
 ## Legal
 
-`/terminos` y `/privacidad` de altair.lat son **borradores** y llevan un comentario `<!-- BORRADOR: revisar con abogado antes de publicar -->`. Haga que un abogado los revise antes de publicar.
+`/terminos` y `/privacidad` de altairdev.com son **borradores** y llevan un comentario `<!-- BORRADOR: revisar con abogado antes de publicar -->`. Haga que un abogado los revise antes de publicar.
 
 ## Pendientes antes de publicar
 

@@ -76,7 +76,7 @@ export const ritual = {
 };
 
 export const seo: SeoBase = {
-  url: 'https://altair.lat/demos/barberia',
+  url: 'https://altairdev.com/demos/barberia',
   titulo: 'Filo Barbería & Spa — Chapinero Alto, Bogotá (demo)',
   descripcion:
     'Corte clásico, afeitado con navaja y spa en Chapinero Alto. Precios, horarios y reservas por WhatsApp. Sitio de demostración creado por Altair Studio.',

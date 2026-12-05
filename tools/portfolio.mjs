@@ -1,5 +1,5 @@
 /**
- * Capturas reales para el portafolio de altair.lat:
+ * Capturas reales para el portafolio de altairdev.com:
  * - <caso>.png: escritorio 1440×900, parte superior.
  * - <caso>-movil.png: celular en ventana de 375×1400 (2x), para el
  *   marco de celular que hace scroll al pasar el mouse.

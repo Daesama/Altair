@@ -8,7 +8,7 @@ import '../styles/global.css';
 import bagelUrl from '../assets/fonts/bagel-fat-one-latin-400-normal.woff2?url';
 import familjenUrl from '../assets/fonts/familjen-grotesk-latin-wght-normal.woff2?url';
 
-/** Ruta base del sitio (se publica en altair.lat/demos/...). */
+/** Ruta base del sitio (se publica en altairdev.com/demos/...). */
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const precios = carta.flatMap((c) => c.platos.map((p) => p.precio));
 const jsonLd = localBusiness({
@@ -63,7 +63,7 @@ const jsonLd = localBusiness({
       <p>
         <span class="demo-tag">Demo</span>
         <span class="demo-largo">Restaurante ficticio · {demo.texto} · </span>
-        <a href={demo.url}>altair.lat</a>
+        <a href={demo.url}>altairdev.com</a>
       </p>
     </aside>
 

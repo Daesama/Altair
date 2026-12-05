@@ -1,6 +1,6 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://altair.lat/sitemap-index.xml
-Sitemap: https://altair.lat/demos/barberia/sitemap-index.xml
-Sitemap: https://altair.lat/demos/restaurante/sitemap-index.xml
+Sitemap: https://altairdev.com/sitemap-index.xml
+Sitemap: https://altairdev.com/demos/barberia/sitemap-index.xml
+Sitemap: https://altairdev.com/demos/restaurante/sitemap-index.xml

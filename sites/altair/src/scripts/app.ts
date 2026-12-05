@@ -1,5 +1,5 @@
 /**
- * Movimiento de altair.lat. Corre en cada página (el sitio usa View Transitions):
+ * Movimiento de altairdev.com. Corre en cada página (el sitio usa View Transitions):
  * - Titulares con data-reveal: se revelan por líneas al entrar en pantalla.
  * - data-in: aparece al cargar la página, en orden de lectura.
  * - data-rise: los bloques suben al llegar a ellos, para separar uno del siguiente.

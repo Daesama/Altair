@@ -1,5 +1,5 @@
 /**
- * Construye las demos y las copia dentro de altair.lat, en dist/demos/<nombre>/.
+ * Construye las demos y las copia dentro de altairdev.com, en dist/demos/<nombre>/.
  * Corre solo al final de `pnpm --filter altair build` (y de `pnpm build:web`),
  * así Cloudflare publica todo junto con el comando de build de siempre.
  * Para agregar una demo o la página de un cliente: créela en sites/, ponga
@@ -28,5 +28,5 @@ for (const d of demos) {
   if (!existsSync(origen)) throw new Error(`No se encontró ${origen}`);
   rmSync(destino, { recursive: true, force: true });
   cpSync(origen, destino, { recursive: true });
-  console.log(`✓ ${d.paquete} → altair.lat/demos/${d.ruta}/`);
+  console.log(`✓ ${d.paquete} → altairdev.com/demos/${d.ruta}/`);
 }

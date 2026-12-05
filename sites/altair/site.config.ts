@@ -1,5 +1,5 @@
 /**
- * Datos editables de altair.lat. Todo lo que diga "PLACEHOLDER" debe
+ * Datos editables de altairdev.com. Todo lo que diga "PLACEHOLDER" debe
  * reemplazarse antes de publicar. Ningún componente tiene datos escritos a mano:
  * todo sale de aquí.
  */
@@ -13,13 +13,13 @@ export const marca = {
 
 export const contacto: Contacto = {
   whatsapp: '+57 301 753 6941',
-  email: 'contacto@altair.lat',
+  email: 'contacto@altairdev.com',
   instagram: '@altairlat',
   ciudad: 'Bogotá, Colombia',
 };
 
 export const seo: SeoBase = {
-  url: 'https://altair.lat',
+  url: 'https://altairdev.com',
   titulo: 'Altair Studio — Páginas web para comercios en Bogotá',
   descripcion:
     'Diseñamos y desarrollamos la página web de su negocio para que lo encuentren en Google y le escriban por WhatsApp. Planes desde $650.000 de lanzamiento.',
@@ -153,7 +153,7 @@ export const portafolio: Caso[] = [
     nombre: 'Filo Barbería & Spa',
     tipo: 'Demo · plan Esencial',
     descripcion: 'Servicios con precios, galería, reservas por WhatsApp y ubicación.',
-    url: 'https://altair.lat/demos/barberia/',
+    url: 'https://altairdev.com/demos/barberia/',
     captura: 'barberia.png',
     capturaMovil: 'barberia-movil.png',
     real: false,
@@ -162,7 +162,7 @@ export const portafolio: Caso[] = [
     nombre: 'La Leñera',
     tipo: 'Demo · plan Esencial',
     descripcion: 'Carta por categorías, platos destacados y reservas por WhatsApp.',
-    url: 'https://altair.lat/demos/restaurante/',
+    url: 'https://altairdev.com/demos/restaurante/',
     captura: 'restaurante.png',
     capturaMovil: 'restaurante-movil.png',
     real: false,
@@ -175,7 +175,7 @@ export const legal = {
   tipoDocumento: 'C.C.',
   documento: '1.023.377.607',
   direccion: 'Dirección de notificación, Bogotá', // PLACEHOLDER
-  emailDatos: 'contacto@altair.lat',
+  emailDatos: 'contacto@altairdev.com',
   fechaActualizacion: '6 de noviembre de 2026',
   revisionesIncluidas: 2, // rondas de cambios incluidas en el precio
   garantiaDias: 30,

@@ -70,7 +70,7 @@ export const favoritos = [
 ] as const;
 
 export const seo = {
-  url: 'https://altair.lat/demos/lucia',
+  url: 'https://altairdev.com/demos/lucia',
   titulo: 'Lucía Peña — Ilustradora en Bogotá (demo)',
   descripcion:
     'El fanzine personal de Lucía Peña: quién es, su trayectoria en boletas de cine, sus hobbies y su lista de metas. Persona ficticia, demo de Altair Studio.',

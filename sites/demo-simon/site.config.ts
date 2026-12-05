@@ -60,7 +60,7 @@ export const metas = [
 ] as const;
 
 export const seo = {
-  url: 'https://altair.lat/demos/simon',
+  url: 'https://altairdev.com/demos/simon',
   titulo: 'Simón Arango — Biólogo marino en Santa Marta (demo)',
   descripcion:
     'Bucea con Simón Arango: quién es, su bitácora de buceo, sus pasiones y sus metas en el sonar. Persona ficticia, demo de Altair Studio.',

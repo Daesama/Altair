@@ -105,7 +105,7 @@ export const reconocimientos = [
 ];
 
 export const seo = {
-  url: 'https://altair.lat/demos/juliana',
+  url: 'https://altairdev.com/demos/juliana',
   titulo: 'Juliana Ortega — Arquitecta y urbanista en Bogotá (demo)',
   descripcion:
     'Juliana Ortega, arquitecta y urbanista: proyectos, trayectoria, los libros que la formaron y cómo trabaja. Persona ficticia, demo de Altair Studio.',

@@ -2,9 +2,9 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// Se publica dentro de altair.lat, en /demos/lucia/ (ver tools/build-web.mjs).
+// Se publica dentro de altairdev.com, en /demos/lucia/ (ver tools/build-web.mjs).
 export default defineConfig({
-  site: 'https://altair.lat',
+  site: 'https://altairdev.com',
   base: '/demos/lucia/',
   output: 'static',
   trailingSlash: 'always',
