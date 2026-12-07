@@ -22,7 +22,7 @@ export const seo: SeoBase = {
   url: 'https://altairdev.com',
   titulo: 'Altair Studio — Páginas web para comercios en Bogotá',
   descripcion:
-    'Diseñamos y desarrollamos la página web de su negocio para que lo encuentren en Google y le escriban por WhatsApp. Planes desde $650.000 de lanzamiento.',
+    'Diseñamos y desarrollamos la página web de su negocio para que lo encuentren en Google y le escriban por WhatsApp. Planes desde $750.000 de lanzamiento.',
   locale: 'es_CO',
   ogImage: '/og.png',
 };
@@ -67,7 +67,7 @@ export const planes: Plan[] = [
       'Configuración de Google Business Profile',
     ],
     precioOficial: 1_200_000,
-    precioLanzamiento: 650_000,
+    precioLanzamiento: 750_000,
     mensualidad: { oficial: null, lanzamiento: null, nota: 'Sin mensualidad · pago único' },
   },
   {
