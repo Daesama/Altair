@@ -1,0 +1,187 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { waLink } from '@altair/core/whatsapp';
+import { negocio, reputacion, horario, servicios, resenas, mensajeWa } from '../../site.config';
+import heroImg from '../assets/fotos/ondas-oscuro.jpg';
+import logo from '../assets/fotos/logo-circulo.png';
+import salon from '../assets/fotos/salon.jpg';
+import vidrio from '../assets/fotos/vidrio.jpg';
+import tarjeta from '../assets/fotos/tarjeta.jpg';
+import lisoOscuro from '../assets/fotos/liso-oscuro.jpg';
+import rubioLargo from '../assets/fotos/rubio-largo.jpg';
+import colorLargo from '../assets/fotos/color-largo.jpg';
+
+const trabajos = [
+  { img: heroImg, alt: 'Cabello largo castaño oscuro con ondas en las puntas, de espaldas, en el salón', tag: 'Ondas' },
+  { img: rubioLargo, alt: 'Cabello largo rubio, liso, con las puntas hacia adentro', tag: 'Rubio' },
+  { img: colorLargo, alt: 'Cabello largo liso en tonos miel, clienta sentada en la silla del salón', tag: 'Color' },
+  { img: lisoOscuro, alt: 'Cabello largo, liso y oscuro con reflejos, de espaldas', tag: 'Liso' },
+];
+const estrellas = '★★★★★';
+const wa = waLink(negocio.telefono, mensajeWa([]));
+---
+<Base>
+  <!-- HERO -->
+  <section class="hero" data-hero>
+    <div class="hero-foto">
+      <Image src={heroImg} alt="" widths={[480, 800, 1200]} sizes="(min-width: 900px) 45vw, 100vw" loading="eager" fetchpriority="high" />
+    </div>
+    <div class="wrap hero-in">
+      <p class="eyebrow" data-h>{negocio.sector} · Bogotá</p>
+      <h1 class="hero-t">
+        <span class="linea" data-h>Adriana</span>
+        <span class="linea" data-h>Mancera</span>
+      </h1>
+      <p class="hero-linea" data-h><span class="raya" aria-hidden="true"></span>{negocio.linea}<span class="raya" aria-hidden="true"></span></p>
+      <p class="hero-lema" data-h><em>{negocio.concepto}.</em></p>
+      <div class="hero-cta" data-h>
+        <a href="#cita" class="btn btn--cobre">Consultar una cita</a>
+        <a href="#trabajos" class="btn btn--linea">Ver trabajos</a>
+      </div>
+      <a class="hero-rep" href={negocio.maps} target="_blank" rel="noopener" data-h>
+        <span class="rep-nota">{reputacion.nota}</span>
+        <span class="rep-txt"><span class="estrellas" aria-hidden="true">{estrellas}</span>{reputacion.resenas} reseñas en Google</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section id="servicios" class="sec claro">
+    <div class="wrap">
+      <header class="sec-cab" data-up>
+        <p class="eyebrow">Servicios</p>
+        <h2 class="sec-t">Lo que hacemos <em>por tu cabello</em></h2>
+        <p class="sec-sub">Consulta precios y disponibilidad por WhatsApp.</p>
+      </header>
+      <ol class="servicios">
+        {servicios.map((s, i) => (
+          <li class="serv" data-up>
+            <span class="serv-n">{String(i + 1).padStart(2, '0')}</span>
+            <div class="serv-cuerpo">
+              <h3 class="serv-t">{s.nombre}</h3>
+              {s.detalle.length > 0 && <p class="serv-d">{s.detalle.join(' · ')}</p>}
+            </div>
+            <a href="#cita" class="serv-btn" data-elegir={s.nombre} aria-label={`Consultar ${s.nombre}`}>Consultar <span aria-hidden="true">→</span></a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- TRABAJOS -->
+  <section id="trabajos" class="sec oscuro">
+    <div class="wrap">
+      <header class="sec-cab" data-up>
+        <p class="eyebrow">Trabajos</p>
+        <h2 class="sec-t">Resultados <em>del salón</em></h2>
+      </header>
+      <ul class="galeria">
+        {trabajos.map((t, i) => (
+          <li class={`gal gal--${i + 1}`} data-up>
+            <button type="button" class="gal-btn" data-zoom={i} aria-label={`Ampliar foto: ${t.alt}`}>
+              <Image src={t.img} alt={t.alt} widths={[400, 700, 1000]} sizes="(min-width: 900px) 25vw, 50vw" />
+              <span class="gal-tag">{t.tag}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <dialog class="caja" data-caja aria-label="Foto ampliada">
+      <button type="button" class="caja-x" data-cerrar aria-label="Cerrar">×</button>
+      {trabajos.map((t, i) => <Image src={t.img} alt={t.alt} widths={[800, 1300]} sizes="90vw" data-grande={i} hidden />)}
+    </dialog>
+  </section>
+
+  <!-- RESEÑAS -->
+  <section id="resenas" class="sec claro">
+    <div class="wrap">
+      <header class="sec-cab rep-cab" data-up>
+        <div>
+          <p class="eyebrow">Reseñas en Google</p>
+          <h2 class="sec-t">Lo que dicen <em>nuestras clientas</em></h2>
+        </div>
+        <div class="rep-grande">
+          <span class="rep-nota">{reputacion.nota}</span>
+          <span class="rep-txt"><span class="estrellas" aria-hidden="true">{estrellas}</span>{reputacion.resenas} reseñas<br /><small>Dato de {reputacion.fecha}</small></span>
+        </div>
+      </header>
+      <ul class="resenas">
+        {resenas.map((r) => (
+          <li class="res" data-up>
+            <p class="estrellas" aria-label="5 estrellas">{estrellas}</p>
+            <blockquote><p>«{r.texto}{r.cortada ? '…' : ''}»</p></blockquote>
+            <p class="res-autor">{r.autor ?? 'Reseña de Google'} <span>· {r.cuando}</span></p>
+          </li>
+        ))}
+      </ul>
+      <p class="centro" data-up><a class="btn btn--oscuro" href={negocio.maps} target="_blank" rel="noopener">Ver todas en Google Maps</a></p>
+    </div>
+  </section>
+
+  <!-- EL SALÓN -->
+  <section id="salon" class="sec oscuro">
+    <div class="wrap salon">
+      <figure class="salon-a" data-up><Image src={salon} alt="Interior del salón: sillas negras, tocador con espejos y piso claro" widths={[600, 1000, 1400]} sizes="(min-width: 900px) 60vw, 100vw" /></figure>
+      <figure class="salon-b" data-up><Image src={vidrio} alt="Clienta frente al letrero Adriana Mancera en vidrio" widths={[400, 700]} sizes="(min-width: 900px) 25vw, 50vw" /></figure>
+      <figure class="salon-c" data-up><Image src={tarjeta} alt="Tarjetas de presentación de Adriana Mancera Peluquería & Estética" widths={[400, 700]} sizes="(min-width: 900px) 25vw, 50vw" /></figure>
+      <div class="salon-txt" data-up>
+        <p class="eyebrow">El salón</p>
+        <h2 class="sec-t">En el <em>Parque de la 93</em></h2>
+        <p class="salon-dir">{negocio.direccion}</p>
+        <ul class="horario">
+          {horario.map((h) => <li><span>{h.dias}</span><span>{h.horas}</span></li>)}
+        </ul>
+        <p class="nota">Horario por confirmar.</p>
+        <a class="btn btn--linea" href={negocio.maps} target="_blank" rel="noopener">Cómo llegar</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CITA -->
+  <section id="cita" class="sec claro">
+    <div class="wrap cita">
+      <header class="sec-cab" data-up>
+        <p class="eyebrow">Consulta tu cita</p>
+        <h2 class="sec-t">Arma tu mensaje <em>y escríbenos</em></h2>
+        <p class="sec-sub">Elige los servicios y, si quieres, una fecha. Se abre WhatsApp con el mensaje listo para que lo envíes. La cita queda confirmada cuando el salón te responda.</p>
+      </header>
+      <form class="form" data-form data-up novalidate>
+        <fieldset>
+          <legend>Servicios</legend>
+          <div class="chips">
+            {servicios.map((s) => (
+              <label class="chip"><input type="checkbox" name="servicio" value={s.nombre} /><span>{s.nombre}</span></label>
+            ))}
+          </div>
+        </fieldset>
+        <div class="campos">
+          <label class="campo">
+            <span>Fecha preferida <small>(opcional, de lunes a sábado)</small></span>
+            <input type="date" name="fecha" data-fecha />
+          </label>
+          <label class="campo">
+            <span>Mensaje <small>(opcional)</small></span>
+            <input type="text" name="nota" maxlength="160" placeholder="Algo que debamos saber" />
+          </label>
+        </div>
+        <p class="aviso" data-aviso role="status" aria-live="polite"></p>
+        <div class="resumen">
+          <p class="resumen-t">Tu mensaje</p>
+          <p class="resumen-m" data-resumen></p>
+        </div>
+        <div class="form-cta">
+          <a class="btn btn--cobre" data-wa href={wa} target="_blank" rel="noopener">Enviar por WhatsApp</a>
+          <button type="button" class="btn btn--linea-osc" data-copiar>Copiar mensaje</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="cierre oscuro">
+    <div class="wrap cierre-in" data-up>
+      <Image src={logo} alt="Logo de Adriana Mancera Peluquería & Estética" widths={[240, 480]} sizes="240px" class="cierre-logo" />
+      <p class="cierre-t"><em>{negocio.concepto}.</em></p>
+    </div>
+  </section>
+</Base>

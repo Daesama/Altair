@@ -17,6 +17,7 @@ const demos = [
   { paquete: 'demo-juliana', ruta: 'juliana' },
   { paquete: 'demo-lucia', ruta: 'lucia' },
   { paquete: 'demo-simon', ruta: 'simon' },
+  { paquete: 'demo-adriana', ruta: 'adriana' },
 ];
 
 const filtros = demos.map((d) => `--filter ${d.paquete}`).join(' ');

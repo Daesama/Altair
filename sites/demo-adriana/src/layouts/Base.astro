@@ -1,0 +1,105 @@
+---
+import Seo from '@altair/core/Seo.astro';
+import { waLink } from '@altair/core/whatsapp';
+import { demo, negocio, seo, mensajeWa, horario } from '../../site.config';
+import '../styles/global.css';
+import cormorantUrl from '../assets/fonts/cormorant-garamond-latin-500-normal.woff2?url';
+import interUrl from '../assets/fonts/inter-latin-wght-normal.woff2?url';
+
+interface Props { titulo?: string }
+const { titulo = seo.titulo } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'HairSalon', name: negocio.nombreCompleto, url: seo.url, telephone: negocio.telefono,
+  address: { '@type': 'PostalAddress', streetAddress: 'Cra. 18 #93-25', addressLocality: 'Bogotá', addressRegion: 'Chapinero', addressCountry: 'CO' },
+  openingHoursSpecification: [
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '19:00' },
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Saturday', opens: '08:00', closes: '19:00' },
+  ],
+  sameAs: [negocio.instagram, negocio.maps],
+};
+const wa = waLink(negocio.telefono, mensajeWa([]));
+---
+<!doctype html>
+<html lang="es-CO">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <script is:inline>
+      (function () {
+        var d = document.documentElement; d.classList.add('js');
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm');
+        setTimeout(function () { d.classList.add('motion-fallback'); }, 3000);
+      })();
+    </script>
+    <link rel="preload" href={cormorantUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href={`${base}favicon.ico`} sizes="32x32" />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`} />
+    <Seo titulo={titulo} descripcion={seo.descripcion} sitio={seo.url} ogImage={seo.ogImage} nombreSitio={negocio.nombreCompleto} themeColor="#111111" jsonLd={jsonLd} noindex />
+  </head>
+  <body>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <aside class="banda" aria-label="Aviso de sitio de demostración">
+      <p>{demo.texto}</p>
+    </aside>
+
+    <header class="cab">
+      <div class="wrap cab-in">
+        <a href={base} class="cab-logo" aria-label={`${negocio.nombreCompleto}, inicio`}>
+          <span class="cab-nombre">Adriana Mancera</span>
+          <span class="cab-linea">{negocio.linea}</span>
+        </a>
+        <nav aria-label="Principal">
+          <ul class="cab-nav">
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#trabajos">Trabajos</a></li>
+            <li><a href="#resenas">Reseñas</a></li>
+            <li><a href="#salon">El salón</a></li>
+          </ul>
+        </nav>
+        <a href="#cita" class="btn btn--claro btn--sm">Consultar cita</a>
+      </div>
+    </header>
+
+    <main id="contenido"><slot /></main>
+
+    <footer class="pie">
+      <div class="wrap pie-in">
+        <div class="pie-marca">
+          <p class="pie-nombre">Adriana Mancera</p>
+          <p class="pie-linea">{negocio.linea}</p>
+        </div>
+        <div>
+          <h2 class="pie-t">Visítanos</h2>
+          <p>{negocio.direccion}<br />Sector {negocio.sector}</p>
+          <p><a href={negocio.maps} target="_blank" rel="noopener">Abrir en Google Maps</a></p>
+        </div>
+        <div>
+          <h2 class="pie-t">Horario</h2>
+          <ul class="pie-horario">{horario.map((h) => <li><span>{h.dias}</span> <span>{h.horas}</span></li>)}</ul>
+        </div>
+        <div>
+          <h2 class="pie-t">Escríbenos</h2>
+          <p><a href={wa} target="_blank" rel="noopener">WhatsApp {negocio.telefono}</a></p>
+          <p><a href={negocio.instagram} target="_blank" rel="noopener">Instagram {negocio.instagramUsuario}</a></p>
+        </div>
+      </div>
+      <p class="wrap pie-cred">© {negocio.nombreCompleto} · Demo creada por <a href={demo.url}>Altair Studio</a></p>
+    </footer>
+
+    <a class="wa-flot" href={wa} target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+      <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4c1.7.7 2.4.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>
+    </a>
+
+    <script>
+      import { anclas, initMotion } from '@altair/core/motion';
+      import { runPage } from '../scripts/main';
+      const motion = initMotion({ lenis: { lerp: 0.1, anchors: false } });
+      anclas(motion);
+      runPage(motion);
+    </script>
+  </body>
+</html>
