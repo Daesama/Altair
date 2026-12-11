@@ -40,6 +40,8 @@
 html { scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--marfil); color: var(--negro); font: 400 1rem/1.6 var(--f-sans); -webkit-font-smoothing: antialiased; }
 img { display: block; max-width: 100%; height: auto; }
+/* Que `hidden` siempre oculte, aunque otra regla le ponga display (p. ej. img arriba). */
+[hidden] { display: none !important; }
 a { color: inherit; }
 ul, ol { list-style: none; margin: 0; padding: 0; }
 h1, h2, h3, p, figure, blockquote { margin: 0; }
